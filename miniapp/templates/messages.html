@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Сообщения (GMT+11)</h2>
+<div style="margin: 8px 0 16px;">
+  <a class="btn secondary" href="/">← Назад к статистике</a>
+  <a class="btn" href="/messages">Обновить</a>
+  <span style="margin-left: 10px; color: #475569;">Источник: telethon/messages.db</span>
+</div>
+<div class="card" style="overflow-x:auto;">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Chat ID</th>
+        <th>Чат</th>
+        <th>Отправитель</th>
+        <th>Текст</th>
+        <th>Дата (локал.)</th>
+        <th>Статус</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for m in messages %}
+      <tr>
+        <td>{{ m.id }}</td>
+        <td>{{ m.chat_id }}</td>
+        <td>{{ m.chat_title }}</td>
+        <td>{{ m.sender }}</td>
+        <td>{{ m.text }}</td>
+        <td>{{ m.date_local }}</td>
+        <td>
+          {% if m.is_summarized %}
+            <span class="pill pill-green">обработано</span>
+          {% else %}
+            <span class="pill pill-gray">новое</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if messages|length == 0 %}
+    <p>Пока нет данных.</p>
+  {% endif %}
+</div>
+{% endblock %}
+

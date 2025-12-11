@@ -1,0 +1,36 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+*.dll
+*.pdb
+
+# Environment files
+.env
+*.env
+.env.*
+!.env.example
+
+# Node/Frontend
+node_modules/
+
+# IDE
+.idea/
+.vscode/
+
+# Build artifacts
+bin/
+obj/
+published/
+publish/
+build/
+dist/
+.mono/
+
+# Telethon session files
+telethon_session.session
+*.session
+
+# Certificates
+*.pem

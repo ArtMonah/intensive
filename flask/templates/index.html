@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Статистика</h2>
+<div style="margin: 8px 0 16px;">
+  <a class="btn" href="/messages">Перейти к сообщениям</a>
+</div>
+<div class="grid">
+  <div class="card">
+    <div><strong>Всего сообщений</strong></div>
+    <div style="font-size: 28px; margin-top: 6px;">{{ stats.total }}</div>
+  </div>
+  <div class="card">
+    <div><strong>Проанализировано</strong></div>
+    <div style="font-size: 28px; margin-top: 6px;">{{ stats.summarized }}</div>
+  </div>
+  <div class="card">
+    <div><strong>Не обработано</strong></div>
+    <div style="font-size: 28px; margin-top: 6px;">{{ stats.unsummarized }}</div>
+  </div>
+  <div class="card">
+    <div><strong>Последняя выжимка</strong></div>
+    <div style="margin-top: 6px;">{{ stats.last_summary }}</div>
+  </div>
+</div>
+{% endblock %}
+

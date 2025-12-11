@@ -1,0 +1,6 @@
+aiosqlite==0.20.0
+Flask>=2.3,<3.0
+pyTelegramBotAPI==4.23.0
+python-dotenv==1.0.1
+requests==2.32.3
+telethon==1.38.1
